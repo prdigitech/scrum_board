@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'board/style.css' %}">
+</head>
+<body>
+    <h1>Projects</h1>
+
+    <form method="post" class="project-form">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Project name" required>
+        <button type="submit">Add Project</button>
+    </form>
+
+    <ul class="project-list">
+        {% for project in projects %}
+            <li>
+                <a href="{% url 'board' project.id %}">
+                    {{ project.name }}
+                </a>
+                <button class="edit-project" data-id="{{ project.id }}" title="Edit">&#9999;</button>
+                <button class="delete-project" data-id="{{ project.id }}" title="Delete">&times;</button>
+            </li>
+        {% empty %}
+            <li>No projects yet</li>
+        {% endfor %}
+    </ul>
+<script src="{% static 'board/script.js' %}"></script>
+</body>
+</html>

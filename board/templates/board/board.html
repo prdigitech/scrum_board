@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ project.name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'board/style.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <button class="toggle-sidebar">☰</button>
+        <button class="add-project" title="Add Project">+</button>
+        <ul class="sidebar-projects">
+            {% for p in projects %}
+                <li class="{% if p.id == project.id %}current{% endif %}">
+                    <a href="{% url 'board' p.id %}">{{ p.name }}</a>
+                    <button class="edit-project" data-id="{{ p.id }}" title="Edit">&#9999;</button>
+                    <button class="delete-project" data-id="{{ p.id }}" title="Delete">&times;</button>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="main-content">
+    <h1>{{ project.name }}</h1>
+    <a href="{% url 'project_list' %}" class="back-link">Back to Projects</a>
+
+    <div class="board">
+        <div class="column" data-status="todo">
+            <h2>To Do <span class="add">+</span></h2>
+            <div class="tasks">
+    {% for task in tasks %}
+        {% if task.status == 'todo' %}
+            <div class="task" draggable="true" data-id="{{ task.id }}">
+                {{ task.title }}
+                <button class="edit-task" data-id="{{ task.id }}" title="Edit">&#9999;</button>
+                <button class="delete-task" data-id="{{ task.id }}" title="Delete">&times;</button>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+        </div>
+
+        <div class="column" data-status="in_progress">
+            <h2>In Progress <span class="add">+</span></h2>
+            <div class="tasks">
+    {% for task in tasks %}
+        {% if task.status == 'in_progress' %}
+            <div class="task" draggable="true" data-id="{{ task.id }}">
+                {{ task.title }}
+                <button class="edit-task" data-id="{{ task.id }}" title="Edit">&#9999;</button>
+                <button class="delete-task" data-id="{{ task.id }}" title="Delete">&times;</button>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+        </div>
+
+        <div class="column" data-status="done">
+            <h2>Done <span class="add">+</span></h2>
+            <div class="tasks">
+    {% for task in tasks %}
+        {% if task.status == 'done' %}
+            <div class="task" draggable="true" data-id="{{ task.id }}">
+                {{ task.title }}
+                <button class="edit-task" data-id="{{ task.id }}" title="Edit">&#9999;</button>
+                <button class="delete-task" data-id="{{ task.id }}" title="Delete">&times;</button>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+    const PROJECT_ID = "{{ project.id }}";
+</script>
+<script src="{% static 'board/script.js' %}"></script>
+
+</body>
+</html>
